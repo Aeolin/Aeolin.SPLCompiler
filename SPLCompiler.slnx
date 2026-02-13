@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SPLCompiler.CLI/SPLCompiler.CLI.csproj" />
+  <Project Path="SPLCompiler.Lib/SPLCompiler.Lib.csproj" />
+</Solution>
