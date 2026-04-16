@@ -1,0 +1,100 @@
+import java_cup.runtime.*;
+import compiler.utils.CompilerError;
+parser code {:
+public void syntax_error(Symbol token) {
+throw CompilerError.SyntaxError(token.left, token.right);
+}
+:}
+terminal Comment, Whitespace;
+terminal KeywordIf, KeywordElse, KeywordWhile, KeywordProc, KeywordOf;
+terminal KeywordBoolean, KeywordInt, KeywordArray, KeywordType, KeywordVar, KeywordRef;
+terminal OperatorAssignment, OperatorLessThanOrEqual, OperatorLessThan, OperatorGreaterThanOrEqual, OperatorGreater, OperatorNotEqual, OperatorEqual;
+terminal OperatorAddition, OperatorSubtraction, OperatorMultiplication, OperatorDivision;
+terminal Semicolon, Colon;
+terminal Number, HexNumber, Character;
+terminal LCurly, RCurly, LParen, RParen, LBracket, RBracket;
+terminal Identifier;
+
+non terminal program;
+non terminal statement_list, statement;
+non terminal assign_statement;
+non terminal expression, arithmetic_expression, const_numeric, const_boolean;
+non terminal variable_declaration, type_declaration, array_declaration, type_definition;
+non terminal comparison_expression;
+non terminal parameter_list, parameter_declaration, ref_parameter_declaration, value_parameter_declaration;
+non terminal procedure_declaration, variable_declaration_list;
+
+program::= 
+ statement_list;
+
+variable_declaration::= 
+ KeywordVar Identifier Colon type_declaration Semicolon;
+
+type_definition::= 
+ KeywordType Identifier Colon type_declaration Semicolon;
+
+type_declaration::= KeywordBoolean
+| KeywordInt
+| array_declaration
+| Identifier;
+
+comparison_token::= OperatorLessThanOrEqual
+| OperatorLessThan
+| OperatorGreaterThanOrEqual
+| OperatorGreater
+| OperatorNotEqual
+| OperatorEqual;
+
+comparison_expression::= expression comparison_token expression;
+
+
+array_declaration::= 
+ KeywordArray LBracket Number RBracket KeywordOf type_declaration;
+
+statement_list::=
+| statement_list statement;
+
+statement::=
+ assign_statement;
+
+assign_statement::= Identifier OperatorAssignment expression Semicolon;
+| Idenifier OperatorAssignment comparison_expression Semicolon;
+
+value_parameter_declaration::= parameter_declaration;
+ref_parameter_declaration::= KeywordRef value_parameter_declaration;
+
+parameter_declaration::= value_parameter_declaration
+| ref_parameter_declaration;
+
+parameter_list::= parameter_list Comma parameter_declaration;
+
+procedure_declaration::=
+ KeywordProc Identifier LParen parameter_list RParen LCurly variable_declaration_list statement_list RCurly;
+
+expression::= arithmetic_expression
+| const_boolean
+| Identifier;
+
+arithmetic_expression::=
+| arithmetic_expression OperatorAddition term
+| arithmetic_expression OperatorSubtraction term
+| term;
+
+term::= term OperatorMultiplication factor
+| term OperatorDivision factor
+| factor;
+
+factor::= Identifier
+| const_numeric
+| LParen arithmetic_expression RParen
+| OperatorSubtraction factor;
+
+const_boolean::= KeywordTrue
+| KeywordFalse;
+
+const_numeric::= Number
+| HexNumber
+| Number
+| Character;
+
+

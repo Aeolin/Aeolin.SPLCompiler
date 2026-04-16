@@ -11,6 +11,10 @@ namespace SPLCompiler.Lib.Lexer
 		Comment,
 		[Token(@"[\n\t ]", false)]
 		Whitespace,
+		[Token("boolean")]
+		KeywordBoolean,
+		[Token("int")]
+		KeywordInt,
 		[Token("array")]
 		KeywordArray,
 		[Token("if")]
@@ -25,9 +29,9 @@ namespace SPLCompiler.Lib.Lexer
 		KeywordType,
 		[Token("var")]
 		KeywordVar,
-		[Token("Ref")]
+		[Token("ref")]
 		KeywordRef,
-		[Token("Of")]
+		[Token("of")]
 		KeywordOf,
 		[Token(":=")]
 		OperatorAssignment,
@@ -42,17 +46,17 @@ namespace SPLCompiler.Lib.Lexer
 		[Token("#")]
 		OperatorNotEqual,
 		[Token("=")]
-		OperatorEquals,
+		OperatorEqual,
 		[Token(@"\+")]
-		OperatorPlus,
+		OperatorAddition,
 		[Token("-")] 
-		OperatorMinus, 
+		OperatorSubstraction, 
 		[Token(@"\*")] 
-		OperatorAsterisk, 
+		OperatorMultiplication, 
 		[Token(@"\/")] 
 		OperatorDivision,
 		[Token(";")]
-		Semicolin,
+		Semicolon,
 		[Token(":")]
 		Colon,
 		[Token("0x([0-9,A-F,a-f]+)", false)]

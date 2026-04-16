@@ -5,7 +5,6 @@ using System.Text;
 
 namespace SPLCompiler.Lib.Lexer
 {
-	public sealed class SPLToken : Token<SPLTokenType> { }
 	public class SPLLexer : Lexer<SPLTokenType, SPLToken>
 	{
 	}

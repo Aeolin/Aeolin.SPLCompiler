@@ -1,5 +1,6 @@
 ﻿using SPLCompiler.Lib.Utils;
 using System;
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
@@ -9,7 +10,7 @@ namespace SPLCompiler.Lib.Lexer.Core
 {
 	public class Lexer<TEnum, TToken> 
 		where TEnum : Enum
-		where TToken : Token<TEnum>, new()
+		where TToken : GenericToken<TEnum>, new()
 	{
 		private static readonly TokenPattern<TEnum>[] TokenPatterns = typeof(TEnum).GetFields(BindingFlags.Public | BindingFlags.Static)
 			.Select(TokenPattern<TEnum>.OfValue)
@@ -45,9 +46,11 @@ namespace SPLCompiler.Lib.Lexer.Core
 				yield return new TToken
 				{
 					Type = pattern.Type,
-					Position = position,
+					Start = position,
+					End = position + length,
 					RawValue = rawValue,
-					Value = value
+					Value = value,
+					HasConstantContent = pattern.HasConstantContent
 				};
 
 				position += length;
